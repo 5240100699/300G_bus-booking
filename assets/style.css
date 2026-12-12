@@ -1,0 +1,598 @@
+/* style.css: the look of the whole site */
+
+/* ---------- Basics ---------- */
+* {
+box-sizing: border-box; /* padding no longer makes boxes wider than you set */
+color: white;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #1F2933;
+    background: rgb(1, 1, 118);
+}
+
+.welcome {
+    text-align: center;
+}
+
+a {
+color: #1F5FBF;
+}
+
+h1 {
+font-size: 28px;
+margin: 24px 0 16px;
+}
+
+h2 {
+font-size: 20px;
+margin: 0 0 12px;
+}
+
+.option {
+    color: black;
+}
+
+/* Keeps content centred and not too wide */
+.container {
+max-width: 1100px;
+margin: 0 auto;
+padding: 0 16px;
+}
+
+main.container {
+    flex: 1;
+    width: 100%;
+    padding-bottom: 40px;
+    padding-bottom: 40px;
+    min-height: 70vh; /* pushes the footer down on short pages */
+}
+
+/* ---------- Header and menu ---------- */
+.site-header {
+background: rgba(4, 4, 254, 0.575);
+border-radius: 5px;
+border-bottom: 1px solid #B9BEC6;
+margin-bottom: 20px;
+}
+
+.header-inner {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+justify-content: space-between;
+gap: 12px;
+padding-top: 14px;
+padding-bottom: 14px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo-icon {
+    height: 32px;
+    width: auto;
+}
+
+nav a {
+margin-left: 20px;
+color: white;
+text-decoration: none;
+font-weight: bold;
+}
+
+nav a:hover {
+color: #1F5FBF;
+text-decoration: underline;
+text-decoration-thickness: 2px;
+text-underline-offset: 5px;
+}
+.log-out {
+    background: red;
+    color: white;
+    padding: 6px;
+    border-radius: 4px;
+}
+.log-out:hover {
+    background: #fe3e3e;
+    color: white;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: rgb(1, 1, 58);
+    margin-bottom: 0;
+    border-top: 1px solid #B9BEC6;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.781);
+    
+}
+
+/* ---------- Cards (white boxes) ---------- */
+.card {
+background: #0166fe;
+border: 1px solid #B9BEC6;
+border-radius: 10px;
+padding: 24px;
+margin-bottom: 20px;
+box-shadow:  0 5px 5px black;
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+margin-bottom: 16px;
+}
+
+label {
+display: block;
+font-weight: bold;
+margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="number"],
+input[type="datetime-local"],
+select {
+width: 100%;
+padding: 10px;
+font-size: 16px;
+border: 1px solid #8A93A0;
+border-radius: 6px;
+background: #FFFFFF;
+}
+
+input:focus,
+select:focus {
+outline: 2px solid #1F5FBF;
+}
+
+/* A small form box in the middle of the page (login, register) */
+.form-narrow {
+max-width: 440px;
+margin: 0 auto;
+}
+
+/* A row of fields side by side (the search form) */
+.form-row {
+display: flex;
+flex-wrap: wrap;
+gap: 16px;
+align-items: flex-end;
+}
+
+.form-row .form-group {
+flex: 1 1 180px;
+margin-bottom: 0;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+display: inline-block;
+padding: 11px 22px;
+font-size: 16px;
+font-weight: bold;
+color: black;
+background: white;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+text-decoration: none;
+}
+
+.btn {
+display: inline-block;
+padding: 11px 22px;
+font-size: 16px;
+font-weight: bold;
+color: black;
+background: white;
+border: none;
+border-radius: 25px;
+cursor: pointer;
+text-decoration: none;
+}
+
+
+
+.btn:hover {
+background: blue;
+color: white;
+}
+
+.btn-secondary {
+color: rgb(2, 2, 105);
+background: #FFFFFF;
+border: 1px solid #1F2933;
+}
+
+.btn-secondary:hover {
+background: blue;
+color: white;
+}
+
+.btn-danger {
+background: #A32D2D;
+}
+
+.btn-danger:hover {
+background: #7F2222;
+}
+
+/* ---------- Messages ---------- */
+.alert {
+padding: 12px 16px;
+margin-bottom: 16px;
+border-radius: 6px;
+border: 2px solid;
+}
+
+.alert-error {
+color: #fe0202;
+background: #f7b3b3;
+border-color: #ff4e4e;
+}
+
+.alert-success {
+color: #1E6B3A;
+background: #84f4a6;
+border-color: #1E6B3A;
+}
+
+/* ---------- Tables ---------- */
+table {
+width: 100%;
+background: #0166fe;
+border-collapse: collapse;
+background: #0166fe;
+border: 1px solid gray;
+box-shadow: 0 3px 10px black;
+}
+
+.table {
+    background: #0166fe;
+}
+
+th, td {
+padding: 12px 14px;
+text-align: left;
+border-bottom: 1px solid #B9BEC6;
+}
+
+th {
+background: rgb(1, 1, 192);
+}
+
+/* ---------- Home page intro ---------- */
+.hero {
+padding: 1px 0 15px;
+}
+
+.hero h1 {
+font-size: 45px;
+margin-bottom: 18px;
+}
+
+.hero p {
+font-size: 18px;
+color: rgba(255, 255, 255, 0.742);
+margin: 0;
+}
+
+/* ---------- Seat page summary ---------- */
+.seat-summary {
+max-width: 360px;
+margin: 0 auto 20px;
+padding: 14px 18px;
+background: #F7F7F5;
+border: 1px solid #B9BEC6;
+border-radius: 8px;
+}
+
+.seat-summary p {
+margin: 4px 0;
+}
+
+.seat-message {
+min-height: 1.4em;
+font-size: 14px;
+color: #8A2B2B;
+}
+
+.btn:disabled {
+color: #5A6472;
+background: #B9BEC6;
+cursor: not-allowed;
+}
+
+.seat input:disabled + span {
+opacity: 0.55;
+}
+
+/* ---------- Seat map ---------- */
+.bus-map {
+    display: grid;
+    grid-template-columns: 48px 48px 28px 48px 48px;   /* seat, seat, aisle, seat, seat */
+    gap: 10px;
+    width: fit-content;
+    margin: 0 auto 20px;
+    padding: 24px;
+    background: #F7F7F5;
+    border: 1.5px solid #8A93A0;
+    border-radius: 40px 40px 12px 12px;
+    box-shadow: 0 2px 10px black;
+}
+
+.seat {
+    position: relative;
+    display: block;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+}
+
+/* The real checkbox is invisible; the <span> next to it is what you see */
+.seat input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.seat span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    background: rgb(0, 0, 86);
+    border: 1.5px solid #8A93A0;
+    border-radius: 8px;
+}
+
+/* A ticked checkbox turns its seat blue */
+.seat input:checked + span {
+    color: black;
+    background: #1F5FBF;
+    border-color: #1F5FBF;
+}
+
+.seat input:focus-visible + span {
+    outline: 2px solid #1F5FBF;
+    outline-offset: 2px;
+}
+
+/* A seat somebody else already booked */
+.seat.taken span {
+    color: #5A6472;
+    background: #D5D9DF;
+    border-color: #B9BEC6;
+    text-decoration: line-through;
+}
+
+.seat.taken input {
+    cursor: not-allowed;
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 14px;
+}
+
+/* ---------- E-ticket ---------- */
+.ticket {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #1F2933;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px black;
+}
+
+.ticket-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 22px;
+    color: #FFFFFF;
+    background: #141a20;
+}
+
+.ticket-body {
+    padding: 22px;
+}
+
+.ticket-route {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+   
+}
+
+.ticket-route .place {
+    font-size: 22px;
+    font-weight: bold;
+    color: black;
+}
+
+.ticket-route .line {
+    flex: 1;
+    min-width: 30px;
+    border-top: 2px dashed black;
+}
+
+.ticket-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin-bottom: 20px;
+}
+
+.ticket-details small {
+    display: block;
+    color: black;
+}
+
+.ticket table {
+    border: none;
+}
+
+/* When the ticket is printed: hide the menu, footer and buttons */
+@media print {
+    .site-header,
+    .site-footer,
+    .no-print {
+        display: none;
+    }
+
+    body {
+        background: #FFFFFF;
+    }
+}
+
+/* ---------- Filter tabs and status badges ---------- */
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tab {
+    padding: 8px 16px;
+    color: #1F2933;
+    font-weight: bold;
+    background: #FFFFFF;
+    border: 1px solid #8A93A0;
+    border-radius: 999px;
+    text-decoration: none;
+    box-shadow:  0 2px 5px black;
+}
+
+.tab.active {
+    color: #FFFFFF;
+    background: #0166fe;
+    border-color: #1F2933;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    border: 2px solid;
+    border-radius: 999px;
+}
+
+.badge-confirmed { color: #1F5FBF; border-color: #1F5FBF; }
+.badge-completed { color: rgb(97, 97, 97); border-color: rgb(87, 87, 87); }
+.badge-cancelled { color: #8A2B2B; border-color: #8A2B2B; }
+
+/* Lets wide tables scroll sideways on a phone */
+.table-wrap {
+    overflow-x: auto;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.btn-small {
+    color: black;
+    padding: 6px 12px;
+    font-size: 14px;
+}
+
+/* ---------- Admin dashboard ---------- */
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 15px;
+    
+}
+
+.stat {
+    flex: 1 1 180px;
+    padding: 18px;
+    background: #0166fe;
+    border: 1px solid #B9BEC6;
+    border-radius: 15px;
+    box-shadow:  0 2px 5px black;
+}
+
+.stat small {
+    display: block;
+    color: white;
+}
+
+.stat strong {
+    font-size: 26px;
+}
+
+/* ---------- Seat page summary ---------- */
+.seat-summary {
+    max-width: 360px;
+    margin: 0 auto 20px;
+    padding: 14px 18px;
+    background: #f7f7f5;
+    border: 1px solid #b9bec645;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px black;
+}
+
+.seat-summary p {
+    margin: 4px 0;
+}
+
+.seat-message {
+    min-height: 1.4em;
+    font-size: 14px;
+    color: #8A2B2B;
+}
+
+.btn:disabled {
+    color: #5A6472;
+    background: #B9BEC6;
+    cursor: not-allowed;
+}
+
+.seat input:disabled + span {
+    opacity: 0.55;
+}
+
+.trip-back {
+    text-decoration: none;
+    color: white;
+}
