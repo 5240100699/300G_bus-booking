@@ -54,7 +54,7 @@ CREATE TABLE trips (
 );
 
 -- ---------- Sample data ----------
--- Passwords: Admin123!  Operator123!  Passenger123!  (stored scrambled)
+
 INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
 ('Nana Anim Okoto', 'nanaanimokoto@gmail.com',  '0247514276', 'kakape1234', 'administrator'),
 ('Fosu Cecilia', 'tettehmathias1990@gmail.com',  '0542499551', 'kakape123', 'operator'),
@@ -81,12 +81,12 @@ INSERT INTO routes (origin, destination) VALUES
 ('Accra',  'Cape Coast');
 
 INSERT INTO trips (route_id, bus_id, departure_time, arrival_time, fare) VALUES
-(1, 1, '2026-11-27 06:00:00', '2026-11-27 11:00:00', 120.00),
-(1, 2, '2026-11-27 14:00:00', '2026-11-27 19:00:00', 150.00),
-(1, 1, '2026-11-28 06:00:00', '2026-11-28 11:00:00', 120.00),
-(2, 3, '2026-11-27 07:30:00', '2026-11-27 12:30:00', 110.00),
-(3, 1, '2026-11-29 05:30:00', '2026-11-29 12:30:00', 180.00),
-(4, 3, '2026-11-30 08:00:00', '2026-11-30 11:00:00',  70.00);
+(1, 1, '2027-03-27 06:00:00', '2026-11-27 11:00:00', 120.00),
+(1, 2, '2027-02-20 14:00:00', '2026-11-27 19:00:00', 150.00),
+(1, 1, '2027-02-28 06:00:00', '2026-11-28 11:00:00', 120.00),
+(2, 3, '2027-01-27 07:30:00', '2026-11-27 12:30:00', 110.00),
+(3, 1, '2027-03-29 05:30:00', '2026-11-29 12:30:00', 180.00),
+(4, 3, '2027-02-25 08:00:00', '2026-11-30 11:00:00',  70.00);
 
 -- ---------- Part 2: bookings, seats held, payments, tickets ----------
 
