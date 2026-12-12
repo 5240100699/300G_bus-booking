@@ -31,10 +31,10 @@ includes/mail_config.php and enter a Gmail address and an App Password.
 Without it, everything works, and the reset link is shown on screen.
 
 ## Team
-5240100695
-\nl5240100696
-5240100697
-5240100698
-5240100699
-5240100700
+5240100695, 
+5240100696,  
+5240100697,  
+5240100698,  
+5240100699,  
+5240100700,  
 
