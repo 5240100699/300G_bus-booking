@@ -6,12 +6,21 @@ use PHPMailer\PHPMailer\Exception;
 require_once __DIR__ . "/phpmailer/Exception.php";
 require_once __DIR__ . "/phpmailer/PHPMailer.php";
 require_once __DIR__ . "/phpmailer/SMTP.php";
-require_once __DIR__ . "/mail_config.php";
+// Load the email settings only if this machine has them
+$config_file = __DIR__ . "/mail_config.php";
+if (file_exists($config_file)) {
+    require_once $config_file;
+}
 
 // Sends one plain-text email. Returns true if it was sent, false if not.
 function send_mail($to_email, $to_name, $subject, $body)
 {
     global $mail_username, $mail_password, $mail_from_name, $mail_error;
+        // No settings on this machine: skip sending
+    if (!isset($mail_username) || !isset($mail_password)) {
+        $mail_error = "Email is not configured on this machine.";
+        return false;
+    }
 
     $mail = new PHPMailer(true);
 
