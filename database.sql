@@ -139,10 +139,6 @@ CREATE TABLE tickets (
   FOREIGN KEY (booking_id) REFERENCES bookings(booking_id)
 );
 
-
--- Table to reset password
-USE bus_booking;
-
 CREATE TABLE password_resets (
 reset_id INT AUTO_INCREMENT PRIMARY KEY,
 user_id INT NOT NULL,
