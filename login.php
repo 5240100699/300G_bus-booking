@@ -76,8 +76,8 @@ require "includes/header.php";
 
         <button type="submit" class="btn">Log in</button>
     </form>
-    <p><a href="forgot_password.php">Forgot password</a></p>
-    <p>New here? <a href="register.php">Create an account</a></p>
+    <a class = "trip-back" href="forgot_password.php">Forgot password</a>
+    <p>New here? <a class = "trip-back" href="register.php">Create an account</a></p>
 </div>
 
 <?php require "includes/footer.php"; ?>
