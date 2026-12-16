@@ -56,9 +56,7 @@ CREATE TABLE trips (
 -- ---------- Sample data ----------
 
 INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
-('Nana Anim Okoto', 'nanaanimokoto@gmail.com',  '0247514276', 'kakape1234', 'administrator'),
-('Fosu Cecilia', 'tettehmathias1990@gmail.com',  '0542499551', 'kakape123', 'operator'),
-('Erica Owusu Osei', 'ericaowusu@00.com',  '0245671912', 'erica1234', 'passenger');
+('Eva Boateng', 'evaboateng72@gmail.com',  '0247514276', 'evaboateng', 'passenger');
 
 
 INSERT INTO buses (operator_id, plate_number, bus_type, capacity) VALUES

@@ -1,4 +1,4 @@
-<?php
+ <?php
 // csrf.php: protects forms against fake submissions (CSRF).
 // Include it at the top of every page that has a form which uses method="post".
 

@@ -1,27 +1,17 @@
-# 300G_bus-booking
+# bus-booking
 # Online Bus Booking System
 
-A web system where passengers search for bus trips, choose seats, pay,
-and get an e-ticket. Administrators and operators manage trips, buses,
+A web where passengers search for bus trips, choose seats and pay. Administrators and operators manage trips, buses,
 routes and bookings.
 
-Built with HTML, CSS, JavaScript, PHP and MySQL (XAMPP).
+Built with HTML, CSS, JavaScript, PHP and MySQL.
 
-## How to run it
-
-1. Install XAMPP and start Apache and MySQL.
-2. Copy this folder into C:\xampp\htdocs\
-3. Open phpMyAdmin (http://localhost/phpmyadmin), click Import and choose
-   database.sql. This creates the database and sample data.
-4. Open http://localhost/FOLDER-NAME/ in your browser
-   (use the name of the folder you copied in step 2).
 
 ## Test accounts
 
-- Administrator: ... / ...
-- Passenger: ... / ...
-(The passwords are in the user table of the database.sql, or
-register a new passenger on the Register page.)
+(email: evaboateng72@gmail.com, password: evaboateng. role: passenger.
+   or register a new passenger on the Register page for the password.
+To access the administrator account, change the role of a user in the database table from passenger to administrator)
 
 ## Emails (optional)
 

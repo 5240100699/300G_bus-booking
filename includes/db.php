@@ -16,6 +16,6 @@
     if(!$conn) {
         die($conn->connect_error);
     } else {
-       // echo "Connected Successfully <br>";
+       //echo "Connected Successfully <br>";
     }   
 ?>
