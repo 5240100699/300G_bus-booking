@@ -14,7 +14,7 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-    color: #1F2933;
+    color: #1b232b;
     background: rgb(1, 1, 118);
 }
 
@@ -96,7 +96,7 @@ font-weight: bold;
 }
 
 nav a:hover {
-color: #1F5FBF;
+color: #1f5fbf;
 text-decoration: underline;
 text-decoration-thickness: 2px;
 text-underline-offset: 5px;
@@ -108,7 +108,7 @@ text-underline-offset: 5px;
     border-radius: 4px;
 }
 .log-out:hover {
-    background: #fe3e3e;
+    background: rgb(194, 1, 1);
     color: white;
 }
 
@@ -157,7 +157,7 @@ padding: 10px;
 font-size: 16px;
 border: 1px solid #8A93A0;
 border-radius: 6px;
-background: #FFFFFF;
+background: white;
 }
 
 input:focus,
@@ -220,7 +220,7 @@ color: white;
 
 .btn-secondary {
 color: rgb(2, 2, 105);
-background: #FFFFFF;
+background: white;
 border: 1px solid #1F2933;
 }
 
@@ -422,7 +422,7 @@ opacity: 0.55;
     justify-content: space-between;
     gap: 8px;
     padding: 14px 22px;
-    color: #FFFFFF;
+    color: white;
     background: #141a20;
 }
 
@@ -491,7 +491,7 @@ opacity: 0.55;
     padding: 8px 16px;
     color: #1F2933;
     font-weight: bold;
-    background: #FFFFFF;
+    background: white;
     border: 1px solid #8A93A0;
     border-radius: 999px;
     text-decoration: none;
@@ -499,7 +499,7 @@ opacity: 0.55;
 }
 
 .tab.active {
-    color: #FFFFFF;
+    color: white;
     background: #0166fe;
     border-color: #1F2933;
 }
