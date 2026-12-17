@@ -49,6 +49,7 @@ CREATE TABLE trips (
   departure_time DATETIME NOT NULL,
   arrival_time   DATETIME NOT NULL,
   fare           DECIMAL(10,2) NOT NULL,
+  status         VARCHAR(20) DEFAULT 'scheduled',
   FOREIGN KEY (route_id) REFERENCES routes(route_id),
   FOREIGN KEY (bus_id)   REFERENCES buses(bus_id)
 );
@@ -56,7 +57,9 @@ CREATE TABLE trips (
 -- ---------- Sample data ----------
 
 INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
-('Eva Boateng', 'evaboateng72@gmail.com',  '0247514276', 'evaboateng', 'passenger');
+('Isaac A Boahen', 'nanaanimokoto@gmail.com', '0509096831', 'kakape1234', 'administrator'),
+('Tetteh Mathias', 'evaboateng72@gmail.com',  '0247514276', 'mathias1234', 'operator'),
+('Erica Owusu', 'ericaowusu00@gmail.com', '0247514276', 'ericaowusu', 'passenger');
 
 
 INSERT INTO buses (operator_id, plate_number, bus_type, capacity) VALUES
@@ -78,13 +81,13 @@ INSERT INTO routes (origin, destination) VALUES
 ('Kumasi', 'Tamale'),
 ('Accra',  'Cape Coast');
 
-INSERT INTO trips (route_id, bus_id, departure_time, arrival_time, fare) VALUES
-(1, 1, '2027-03-27 06:00:00', '2026-11-27 11:00:00', 120.00),
-(1, 2, '2027-02-20 14:00:00', '2026-11-27 19:00:00', 150.00),
-(1, 1, '2027-02-28 06:00:00', '2026-11-28 11:00:00', 120.00),
-(2, 3, '2027-01-27 07:30:00', '2026-11-27 12:30:00', 110.00),
-(3, 1, '2027-03-29 05:30:00', '2026-11-29 12:30:00', 180.00),
-(4, 3, '2027-02-25 08:00:00', '2026-11-30 11:00:00',  70.00);
+INSERT INTO trips (route_id, bus_id, departure_time, arrival_time, fare, status) VALUES
+(1, 1, '2026-12-02 06:00:00', '2026-12-03 11:00:00', 120.00, 'scheduled'),
+(1, 2, '2026-12-20 14:00:00', '2026-12-20 19:00:00', 150.00, 'scheduled'),
+(1, 1, '2027-01-28 06:00:00', '2027-01-28 11:00:00', 120.00, 'scheduled'),
+(2, 3, '2027-02-27 07:30:00', '2027-02-27 12:30:00', 110.00, 'scheduled'),
+(3, 1, '2027-03-29 05:30:00', '2027-03-29 12:30:00', 180.00, 'scheduled'),
+(4, 3, '2027-02-25 08:00:00', '2027-02-25 11:00:00',  70.00, 'scheduled');
 
 -- ---------- Part 2: bookings, seats held, payments, tickets ----------
 
@@ -148,3 +151,4 @@ used TINYINT NOT NULL DEFAULT 0,
 created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
 CONSTRAINT fk_reset_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+

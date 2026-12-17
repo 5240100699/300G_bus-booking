@@ -9,9 +9,10 @@ Built with HTML, CSS, JavaScript, PHP and MySQL.
 
 ## Test accounts
 
-(email: evaboateng72@gmail.com, password: evaboateng. role: passenger.
+(email: ericaowusu00@gmail.com, password: ericaowusu. role: passenger.
    or register a new passenger on the Register page for the password.
-To access the administrator account, change the role of a user in the database table from passenger to administrator)
+   if the account does not work then its due to the password hashing. Use the forgot password link to reset the password
+To access the administrator account, register a new user and change the role of a user in the database table from passenger to administrator)
 
 ## Emails (optional)
 
