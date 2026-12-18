@@ -162,7 +162,7 @@ require "includes/header.php";
 </div>
 
 <?php if (count($bookings) == 0) { ?>
-    <div class="card">No bookings here yet. <a href="search.php">Search for a bus</a></div>
+    <div class="card">No bookings here yet. <a class = "trip-back" href="search.php">Search for a bus</a></div>
 <?php } else { ?>
     <div class="table-wrap">
     <table class="table">

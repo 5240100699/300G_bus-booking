@@ -21,6 +21,7 @@ CREATE TABLE buses (
   plate_number VARCHAR(20) NOT NULL UNIQUE,
   bus_type     VARCHAR(30) NOT NULL DEFAULT 'Standard',
   capacity     INT NOT NULL,
+  specs        VARCHAR(255) NULL,
   FOREIGN KEY (operator_id) REFERENCES users(user_id)
 );
 
@@ -62,10 +63,10 @@ INSERT INTO users (full_name, email, phone, password_hash, role) VALUES
 ('Erica Owusu', 'ericaowusu00@gmail.com', '0247514276', 'ericaowusu', 'passenger');
 
 
-INSERT INTO buses (operator_id, plate_number, bus_type, capacity) VALUES
-(2, 'GR-1234-24', 'Standard', 12),
-(2, 'AS-5678-24', 'VIP',      12),
-(2, 'WR-9012-24', 'Standard', 12);
+INSERT INTO buses (operator_id, plate_number, bus_type, capacity, specs) VALUES
+(2, 'GR-1234-24', 'Luxury', 12, 'Entertainment System, Air conditioning, USB charging ports, reclining seats, free Wi-Fi, Reading lights, Footrests'),
+(2, 'AS-5678-24', 'VIP', 12, 'VIP leather seats, air conditioning, Wi-Fi, USB charging, onboard toilet, TV screens, Footrests'),
+(2, 'WR-9012-24', 'Standard', 12, 'Air conditioning, reclining seats, luggage hold, GPS tracking, Tray tables');
 
 -- Give every bus seats numbered 1 to 12
 INSERT INTO seats (bus_id, seat_number)

@@ -18,6 +18,7 @@ require_once "includes/header.php";
 <h2>Find a bus here</h2>
 <?php  if (isset($_SESSION["user_id"])) { ?>
 <a  class= "btn" href="search.php">Search Buses</a>
+<a class = "btn" href="all_trips.php">View All Trips here</a>
 <?php } else { ?>
 <p>Please log in to search for buses.</p>
 <a  class="btn" href="login.php">Log in</a>

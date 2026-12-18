@@ -144,7 +144,7 @@ $page_script = "seats.js";
 require "includes/header.php";
 ?>
 
-<p><a href="javascript:history.back()">&larr; Back to results</a></p>
+<p ><a class = "trip-back" href="javascript:history.back()">&larr; Back to results</a></p>
 <h1>Choose your seats</h1>
 
 <div class="card">

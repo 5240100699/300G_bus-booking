@@ -39,11 +39,11 @@ $error       = "";
 if (isset($_GET["origin"])) {
     $searched    = true;
     $origin      = trim($_GET["origin"]);
-    $destination = trim($_GET["destination"]);
-    $date        = trim($_GET["date"]);
+    $destination = trim($_GET["destination"] ?? "");
+    $date        = trim($_GET["date"] ?? "");
 
-    if ($origin == "" || $destination == "" || $date == "") {
-        $error = "Please choose where from, where to and a travel date.";
+        if ($origin == "" || $destination == "") {
+        $error = "Please choose where from and where to.";
     } elseif ($origin == $destination) {
         $error = "The starting place and destination cannot be the same.";
     } else {
@@ -51,16 +51,16 @@ if (isset($_GET["origin"])) {
         // and only shows scheduled trips that have not left yet
         $stmt = $conn->prepare(
             "SELECT t.trip_id, t.departure_time, t.arrival_time, t.fare,
-                    bu.bus_type, bu.plate_number, bu.capacity,
+                    bu.bus_type, bu.plate_number, bu.capacity, bu.specs,
                     (SELECT COUNT(*) FROM booking_seats bs WHERE bs.trip_id = t.trip_id) AS seats_sold
              FROM trips t
              JOIN routes r  ON r.route_id = t.route_id
              JOIN buses  bu ON bu.bus_id  = t.bus_id
-             WHERE r.origin = ? AND r.destination = ? AND DATE(t.departure_time) = ?
+             WHERE r.origin = ? AND r.destination = ? AND (? = '' OR DATE(t.departure_time) = ?)
                AND t.status = 'scheduled' AND t.departure_time > NOW()
              ORDER BY " . $sort_options[$sort]
         );
-        $stmt->bind_param("sss", $origin, $destination, $date);
+        $stmt->bind_param("ssss", $origin, $destination, $date, $date);
         $stmt->execute();
         $trips = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
         $stmt->close();
@@ -82,7 +82,7 @@ require "includes/header.php";
         <div class="form-group">
             <label for="origin">From</label>
             <select  class = option id="origin" name="origin">
-                <option value="">Choose a place</option>
+                <option class = option value="">Choose a place</option>
                 <?php foreach ($origins as $row) { ?>
                     <option class = "option" value="<?php echo htmlspecialchars($row["origin"]); ?>"
                         <?php if ($origin == $row["origin"]) { echo "selected"; } ?>>
@@ -95,7 +95,7 @@ require "includes/header.php";
         <div class="form-group">
             <label for="destination">To</label>
             <select class = "option" id="destination" name="destination">
-                <option value="">Choose a place</option>
+                <option class = option value="">Choose a place</option>
                 <?php foreach ($destinations as $row) { ?>
                     <option class = option value="<?php echo htmlspecialchars($row["destination"]); ?>"
                         <?php if ($destination == $row["destination"]) { echo "selected"; } ?>>
@@ -105,11 +105,11 @@ require "includes/header.php";
             </select>
         </div>
 
-        <div class="form-group">
+        <!--<div class="form-group">
             <label for="date">Travel date</label>
             <input class = option type="date" id="date" name="date"
                    value="<?php echo htmlspecialchars($date); ?>">
-        </div>
+        </div>-->
 
         <button type="submit" class="btn">Search buses</button>
     </div>
@@ -121,8 +121,8 @@ require "includes/header.php";
 
 <?php if ($searched && $error == "") { ?>
 
-    <h2><?php echo htmlspecialchars($origin); ?> to <?php echo htmlspecialchars($destination); ?>
-        on <?php echo date("D j M Y", strtotime($date)); ?></h2>
+       <h2><?php echo htmlspecialchars($origin); ?> to <?php echo htmlspecialchars($destination); ?>
+       <?php if ($date != "") { echo "on " . date("D j M Y", strtotime($date)); } else { echo "- all upcoming trips"; } ?></h2>
 
     <?php if (count($trips) == 0) { ?>
         <div class="card">No buses found for this route and date. Try another date.</div>
@@ -142,7 +142,8 @@ require "includes/header.php";
         <div class="table-wrap">
         <table>
             <tr>
-                <th>Bus</th>
+                                <th>Bus</th>
+                <th>Date</th>
                 <th>Departs</th>
                 <th>Arrives</th>
                 <th>Fare</th>
@@ -156,7 +157,11 @@ require "includes/header.php";
                     <td>
                         <?php echo htmlspecialchars($trip["bus_type"]); ?><br>
                         <small><?php echo htmlspecialchars($trip["plate_number"]); ?></small>
+                        <?php if (!empty($trip["specs"])) { ?>
+                        <br><small><?php echo htmlspecialchars($trip["specs"]); ?></small>
+                        <?php } ?>
                     </td>
+                    <td><?php echo date("D j M Y", strtotime($trip["departure_time"])); ?></td>
                     <td><?php echo date("H:i", strtotime($trip["departure_time"])); ?></td>
                     <td><?php echo date("H:i", strtotime($trip["arrival_time"])); ?></td>
                     <td>GHS <?php echo number_format($trip["fare"], 2); ?></td>
